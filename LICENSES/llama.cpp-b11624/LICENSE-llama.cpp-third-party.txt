@@ -723,14 +723,16 @@ reproduced in the APPENDIX at the end of this file.
 
 ==============================================================================
 B8. Microsoft STL threading code derived from William E. Kempf's work
-    Version:  microsoft/STL tag vs-2022-17.14 (msvcp140.dll in this folder is 14.44.35211.0 = VS 2022 17.14)
+    Version:  not stated in this file: the msvcp140.dll concerned is not in this bundle (see Binaries)
     Licence:  Kempf permissive notice (HPND-style), as reproduced in the STL NOTICE.txt
-    Binaries: msvcp140.dll (placed in this folder by gametrans from its own installation only when Windows has
-              no copy or an older one; NOT part of the llama.cpp zip or of the gametrans runtime download); STL headers used by the
-              llama.cpp DLLs (xthreads.h, __msvc_threads_core.hpp) contribute declarations only
+    Binaries: msvcp140.dll, which is NOT in this bundle (nor in the llama.cpp zip); gametrans may copy
+              its own copy into this folder (see the last item of C6), and its version and terms are
+              stated in the gametrans licence notice; STL headers used by the llama.cpp DLLs (xthreads.h,
+              __msvc_threads_core.hpp) contribute declarations only
     Text from: https://github.com/microsoft/STL/blob/vs-2022-17.14/NOTICE.txt, lines 69-83
     Note:     The redistributable DLL is licensed by Microsoft under the Visual Studio terms; this notice is
-              listed because the STL's own NOTICE.txt attaches it to cond.cpp, mutex.cpp, cthread.cpp, xtime.cpp.
+              listed because the STL sources cond.cpp, cthread.cpp, mutex.cpp, xnotify.cpp and xtime.cpp
+              (built into msvcp140.dll) carry it, and the STL's NOTICE.txt reproduces it (text below).
 ------------------------------------------------------------------------------
 /*
 * This file is derived from software bearing the following
@@ -991,11 +993,14 @@ C6. Other components checked, with no separate notice needed
     - LLVM compiler-rt builtins (Apache-2.0 WITH LLVM-exception): no notice for compiled code.
     - LLVM OpenMP ittnotify (inside libomp.dll): LLVM licence, covered by LICENSE-LLVM-OpenMP.txt.
     - vulkan-1.dll (Vulkan loader): imported from the system, not redistributed.
-    - msvcp140.dll, vcruntime140.dll, vcruntime140_1.dll (14.44.35211.0) in this folder are not
-      part of the llama.cpp zip or of the gametrans runtime download; gametrans copies them here from
-      its own installation only when Windows has no copies or older ones. They are Microsoft Visual C++
-      redistributable files governed by the
-      Visual Studio licence terms, not by an open-source notice.
+    - msvcp140.dll, vcruntime140.dll, vcruntime140_1.dll (the Visual C++ runtime DLLs) are not in this
+      bundle (nor in the llama.cpp zip). gametrans copies its own copies of them, from next to
+      gametrans.exe, into this folder only when Windows lacks one of them or has an older version of
+      one (the three are copied together), and removes those copies when Windows has the same or newer
+      versions of all three. They are Microsoft Visual C++ redistributable files governed by the
+      Visual Studio licence terms, not by an open-source notice. Their version and terms are stated in
+      the gametrans licence notice (ライセンス表示.txt next to gametrans.exe, also shown in the gametrans
+      settings window).
 
 ==============================================================================
 APPENDIX - Apache License, Version 2.0 (full text)

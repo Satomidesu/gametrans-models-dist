@@ -68,7 +68,7 @@ PP-OCRv5 text detection / recognition models by PaddlePaddle / PaddleOCR (Baidu)
 `ocr/ch_PP-OCRv5_det_mobile.onnx` and `ocr/ch_PP-OCRv5_rec_mobile.onnx` are the files listed in RapidOCR v3.9.2
 (`python/rapidocr/default_models.yaml`, from https://www.modelscope.cn/models/RapidAI/RapidOCR) and have the same SHA-256 as listed there.
 
-### High-quality mode (optional) — `llm-hy-mt2-1.8b-q4km.zip`, `llm-runtime-b11624-r2.zip`
+### High-quality mode (optional) — `llm-hy-mt2-1.8b-q4km.zip`, `llm-runtime-b11624-r3.zip`
 
 Downloaded only by users who turn on the high-quality mode (Japanese, Chinese, Korean). The model runs on the user's PC
 as a separate process; nothing is sent over the network.
@@ -77,7 +77,7 @@ as a separate process; nothing is sent over the network.
 from https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF (revision `a0c709d9`) by **Tencent**, with the same size and SHA-256 as published there.
 `llm/Hy-MT2-LICENSE.txt` is that repository's `LICENSE.txt` (Apache License 2.0, Copyright (C) 2026 Tencent), byte-identical. The repository has no NOTICE file.
 
-**`llm-runtime-b11624-r2.zip` — MIT, with the bundled components below.** The files needed to run `llama-server`, taken from the official
+**`llm-runtime-b11624-r3.zip` — MIT, with the bundled components below.** The files needed to run `llama-server`, taken from the official
 llama.cpp release b11624 (https://github.com/ggml-org/llama.cpp/releases/tag/b11624, `llama-b11624-bin-win-vulkan-x64.zip`) by **the ggml authors**.
 Changes: `llama-server.exe` is renamed to `gametrans-llm.exe`, `ggml-vulkan.dll` is moved to `vk/`, and `LICENSE-LLVM-OpenMP` is renamed to
 `LICENSE-LLVM-OpenMP.txt`; all 24 files taken from the release are byte-identical to it, and files the app does not use are left out.
@@ -86,6 +86,11 @@ and two notice files that gametrans assembled from the upstream license texts (`
 because the official release ships only the LLVM OpenMP text.
 The Microsoft Visual C++ runtime files are **not** in this zip; when Windows has no copies or only older ones, the gametrans app copies its own
 installed copies into the folder.
+`llm-runtime-b11624-r3.zip` replaces `llm-runtime-b11624-r2.zip`, which replaced the first `llm-runtime-b11624.zip`. It differs from `-r2`
+only in `LICENSE-llama.cpp-third-party.txt`: entry B8 (the Microsoft STL notice of William E. Kempf) and the last item of Part C6 no longer
+state a version of the Visual C++ runtime files (they are not in the zip; the app's own licence notice states their version and terms),
+and B8 now names the five STL sources that carry the notice. The other 29 files are byte-identical to `-r2`, so the zip does not have to be
+rebuilt when the app updates its own Visual C++ copies.
 The license texts are in the zip under `llm/runtime/` (copies are also in this repository under `LICENSES/llama.cpp-b11624/`):
 
 | Component | License | File in the zip |
@@ -133,9 +138,11 @@ public-domain option (Unlicense), so no notice is required (listed in Part C of 
 | `mt-hplt-en-nb.zip` | Norsk bokmål | 115,996,337 | `2eade47235efc8e449cdb200cbd959d2760157bfe4627504044d234190dbe903` |
 | `mt-hplt-v1-en-ar.zip` | العربية | 117,041,361 | `757c012ee9510266a02ebc6f672a11a4ec5317bd614112b70936499463e30708` |
 | `llm-hy-mt2-1.8b-q4km.zip` | high-quality mode: AI model (optional) | 1,133,092,359 | `5eddc2d3fb8fe62ea6d54b601aed95e0d39a2b3b61cdf6082ca094d45c5623d0` |
-| `llm-runtime-b11624-r2.zip` | high-quality mode: runtime (optional) | 86,667,784 | `64e00f2788190f110f8e59254ff9386116dfbeb19c7dbeeeedb4d628e4105105` |
+| `llm-runtime-b11624-r3.zip` | high-quality mode: runtime (optional) | 86,668,239 | `fc5ee1687703da91b14c0d8316651026defffc19cf8d44445085ba41f765aaf3` |
 
-29 files, 4,119,518,638 bytes in total. Each zip is uncompressed (stored) with fixed timestamps, so its size and bytes are
+29 files, 4,119,519,093 bytes in total. This is the list of the current files: it matches the assets of release `v1` only once the two
+earlier runtime zips, `llm-runtime-b11624.zip` and `llm-runtime-b11624-r2.zip`, have both been deleted from it; until then `v1` also
+holds those two, which are superseded and not listed here. Each zip is uncompressed (stored) with fixed timestamps, so its size and bytes are
 determined by the files inside; the app checks the zip size before reading it and the SHA-256 of every file after extracting it.
 
 Download URL: `https://github.com/Satomidesu/gametrans-models-dist/releases/download/v1/<File>`
